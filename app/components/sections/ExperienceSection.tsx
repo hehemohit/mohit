@@ -4,6 +4,16 @@ import { motion } from 'framer-motion';
 
 const experiences = [
   {
+    dates: "OCT 2026 - PRESENT",
+    role: "AI Systems Engineer Intern",
+    company: "Forsyt, India (Hybrid)",
+    bullets: [
+      "Built a dedicated internal admin platform to manage the full product design lifecycle.",
+      "Optimized the core backend with code and decision-logic improvements; added caching to cut API costs.",
+      "Implemented the JEV System 1 decision model for more efficient, faster decision-making."
+    ]
+  },
+  {
     dates: "AUG 2025 - JAN 2026",
     role: "Developer Intern",
     company: "DigitalVigyapan, Borivali",

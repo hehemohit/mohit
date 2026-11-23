@@ -45,7 +45,7 @@ export const AboutSection = ({ onOpenResume }: { onOpenResume: () => void }) => 
               viewport={{ once: true }}
               className="text-xl md:text-2xl text-neutral-200 font-light leading-relaxed"
             >
-              Based in Mumbai, I am a Computer Engineering student specializing in scalable backend services, distributed protocols, and autonomous agentic AI architectures, with experience as a Developer Intern at DigitalVigyapan.
+              Based in Mumbai, I am a Computer Engineering student specializing in scalable backend services, distributed protocols, and autonomous agentic AI architectures, with experience as an AI Systems Engineer Intern at Forsyt and Developer Intern at DigitalVigyapan.
             </motion.p>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
