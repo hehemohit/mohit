@@ -69,10 +69,13 @@ const projects = [
   }
 ];
 
-import ProjectCard from '../ui/ProjectCard';
+import ProjectCard, { Project } from '../ui/ProjectCard';
+import { CaseStudyModal } from '../ui/CaseStudyModal';
+import { playSound } from '../ui/soundEngine';
 
 export const WorksSection = () => {
   const [activeCategory, setActiveCategory] = useState("ALL PROJECTS");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -90,7 +93,7 @@ export const WorksSection = () => {
   return (
     <section
       id="projects"
-      className="relative min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] py-24 overflow-hidden"
+      className="relative z-30 bg-grid-dark border-t border-primary/20 min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] pt-24 pb-28 overflow-hidden"
     >
       {/* Background Watermark 02 */}
       <div className="absolute bottom-[-4%] right-[-5%] leading-none select-none pointer-events-none z-0 overflow-hidden opacity-5">
@@ -159,6 +162,11 @@ export const WorksSection = () => {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      <CaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
 
       {/* Iframe Preview Modal */}
       <AnimatePresence>

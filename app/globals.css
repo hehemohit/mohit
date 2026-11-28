@@ -41,6 +41,9 @@ html {
 
   --background: #000000;
   --foreground: #FFFFFF;
+
+  --frame: clamp(10px, 1.5vw, 24px);
+  --m: max(5vw, 24px);
 }
 
 @theme {
@@ -55,7 +58,7 @@ html {
   --color-on-secondary-container: #FFBBAA;
 
   --color-tertiary: #FFDADA;
-  --on-tertiary: #440000;
+  --color-on-tertiary: #440000;
   --color-tertiary-container: #660000;
   --color-on-tertiary-container: #FFDADA;
 
@@ -111,6 +114,81 @@ html {
   vertical-align: middle;
 }
 
+/* Architectural 7.5vw Grid Background - Obsidian & Crimson */
+.bg-grid-dark {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(255, 49, 49, 0.08) 0%, transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 7.5vw 7.5vw, 7.5vw 7.5vw;
+  background-position: 0 0, center top, center top;
+}
+
+/* Architectural 7.5vw Grid Background - Inverted Light Portal */
+.bg-grid-light {
+  background-color: #EDECF1;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(255, 49, 49, 0.06) 0%, transparent 72%),
+    linear-gradient(to right, rgba(11, 9, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 9, 17, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 7.5vw 7.5vw, 7.5vw 7.5vw;
+  background-position: 0 0, center top, center top;
+}
+
+/* Technical Rulers */
+.ruler-top {
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.ruler-top-light {
+  background: repeating-linear-gradient(
+    to right,
+    rgba(11, 9, 17, 0.22) 0px,
+    rgba(11, 9, 17, 0.22) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.ruler-left {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.ruler-left-light {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(11, 9, 17, 0.22) 0px,
+    rgba(11, 9, 17, 0.22) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+/* Alpha Mask for Silhouette Blend Stage */
+.silhouette-mask {
+  -webkit-mask-image: url('/sil-alpha.png');
+  mask-image: url('/sil-alpha.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+}
+
 /* Custom Red Themed Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -137,11 +215,12 @@ html {
 }
 
 body {
-  background-color: #000000 !important;
+  background-color: #000000;
   color: var(--on-surface);
   font-family: var(--font-manrope), sans-serif;
+  overflow-x: clip;
 }
 
-html, section, main {
-  background-color: #000000 !important;
+html, main {
+  background-color: #000000;
 }

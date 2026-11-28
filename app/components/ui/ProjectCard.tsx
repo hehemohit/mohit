@@ -49,6 +49,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         >
             {/* Header Image Area */}
             <div className="relative aspect-16/10 overflow-hidden bg-black/50">
+                {/* CAD Corner Handles */}
+                <span className="absolute top-2 left-2 w-2 h-2 border-t border-l border-primary/80 z-20 pointer-events-none" />
+                <span className="absolute top-2 right-2 w-2 h-2 border-t border-r border-primary/80 z-20 pointer-events-none" />
+                <span className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-primary/80 z-20 pointer-events-none" />
+                <span className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-primary/80 z-20 pointer-events-none" />
                 {project.thumbnail ? (
                     <img 
                       src={project.thumbnail} 

@@ -131,7 +131,7 @@ export const LeetCodeSection = () => {
   return (
     <section
       id="leetcode"
-      className="relative min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] py-24 overflow-hidden"
+      className="relative z-30 bg-grid-dark border-t border-primary/20 min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] pt-24 pb-28 overflow-hidden"
     >
       <div className="absolute bottom-[-5%] right-[-5%] leading-none select-none pointer-events-none z-0 overflow-hidden opacity-5">
         <span className="font-headline font-black text-[clamp(200px,38vw,600px)] text-primary block translate-x-[15%]">

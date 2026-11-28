@@ -47,8 +47,12 @@ function CategoryBlock({ category, index }: { category: any; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="border border-primary/20 bg-surface-variant p-6 sm:p-8 flex flex-col justify-between hover:border-primary/40 transition-colors duration-300 shadow-[0_0_35px_rgba(255,49,49,0.03)] h-full"
+      className="relative border border-primary/25 bg-[#0B0404]/90 p-6 sm:p-8 flex flex-col justify-between hover:border-primary transition-all duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgba(255,49,49,0.22)] h-full"
     >
+      <span className="absolute top-2 left-2 w-1.5 h-1.5 border-t border-l border-primary/70 pointer-events-none" />
+      <span className="absolute top-2 right-2 w-1.5 h-1.5 border-t border-r border-primary/70 pointer-events-none" />
+      <span className="absolute bottom-2 left-2 w-1.5 h-1.5 border-b border-l border-primary/70 pointer-events-none" />
+      <span className="absolute bottom-2 right-2 w-1.5 h-1.5 border-b border-r border-primary/70 pointer-events-none" />
       <div className="flex items-center gap-3 mb-6 pb-3 border-b border-primary/10">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
         <h3 className="font-label text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-primary font-black">
@@ -67,7 +71,7 @@ function CategoryBlock({ category, index }: { category: any; index: number }) {
 export const SkillsSection = () => (
     <section
       id="skills"
-      className="relative min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] py-24 overflow-hidden"
+      className="relative z-30 bg-grid-dark border-t border-primary/20 min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] pt-24 pb-28 overflow-hidden"
     >
       {/* Header */}
       <div className="mb-16 md:mb-24 max-w-7xl mx-auto w-full">

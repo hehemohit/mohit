@@ -1,6 +1,6 @@
 "use client";
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { SectionWrapper } from '../ui/SectionWrapper';
 
 const education = [
@@ -37,10 +37,22 @@ const achievements = [
   }
 ];
 
-export const EducationSection = () => (
+export const EducationSection = () => {
+  const eduTimelineRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: eduTimelineRef,
+    offset: ["start 75%", "end 55%"],
+  });
+  const spineScaleY = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  return (
   <section
     id="education"
-    className="relative min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] py-24 overflow-hidden"
+    className="relative z-30 bg-grid-dark border-t border-primary/20 min-h-screen px-6 sm:px-20 md:px-32 lg:pr-24 lg:pl-[calc(5rem+6rem)] pt-24 pb-28 overflow-hidden"
   >
     {/* Header */}
     <div className="mb-24 max-w-7xl mx-auto w-full">
@@ -51,9 +63,9 @@ export const EducationSection = () => (
 
     {/* Timeline Wrapper */}
     <div className="max-w-7xl mx-auto w-full relative z-10">
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute left-[135px] top-4 bottom-0 w-px bg-outline-variant hidden md:block" />
+      <div ref={eduTimelineRef} className="relative">
+        <div className="absolute left-[135px] top-4 bottom-0 w-px bg-outline-variant/40 hidden md:block" />
+        <motion.div style={{ scaleY: spineScaleY }} className="absolute left-[135px] top-4 bottom-0 w-[2px] -translate-x-[0.5px] bg-primary origin-top hidden md:block shadow-[0_0_12px_rgba(255,49,49,0.55)]" />
 
         <div className="flex flex-col gap-12 md:gap-24">
           {education.map((edu, i) => (
@@ -176,4 +188,5 @@ export const EducationSection = () => (
       </span>
     </div>
   </section>
-);
+  );
+};

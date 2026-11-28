@@ -82,7 +82,7 @@ export const ContactSection = ({ onOpenResume }: { onOpenResume: () => void }) =
     return (
         <section
             id="contact"
-            className="relative min-h-screen bg-black text-white transition-colors duration-700 overflow-hidden
+            className="relative z-30 min-h-screen bg-grid-dark border-t border-primary/20 text-white transition-colors duration-700 overflow-hidden
                        px-5 pt-20 pb-24
                        sm:px-8 sm:pt-28 sm:pb-32
                        md:px-16 md:pt-36 md:pb-40

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { isSoundEnabled, subscribeSound, toggleSound } from "../ui/soundEngine";
 
 const sections = [
     { id: "hero", label: "HOME" },
@@ -84,6 +85,12 @@ const FileTextIcon = ({ size = 18 }) => (
 export const Sidebar = ({ onOpenResume }: { onOpenResume: () => void }) => {
     const [activeSectionId, setActiveSectionId] = useState("hero");
     const [isOpen, setIsOpen] = useState(false);
+    const [soundOn, setSoundOn] = useState(false);
+
+    useEffect(() => {
+        setSoundOn(isSoundEnabled());
+        return subscribeSound(setSoundOn);
+    }, []);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -186,7 +193,22 @@ export const Sidebar = ({ onOpenResume }: { onOpenResume: () => void }) => {
                     })}
                 </nav>
 
-                <div className="mt-auto flex flex-col items-center gap-6 pt-6">
+                <div className="mt-auto flex flex-col items-center gap-5 pt-6">
+                    <button
+                        type="button"
+                        onClick={() => toggleSound()}
+                        aria-label={soundOn ? "Mute Sound" : "Enable Sound"}
+                        className="group relative flex items-center justify-center w-10 h-10 text-white/40 hover:text-primary transition-colors cursor-pointer"
+                    >
+                        <span className="flex items-end gap-[2px] h-3">
+                            <span className={`w-[2px] bg-current ${soundOn ? "h-3 bg-primary animate-pulse" : "h-[3px]"}`} />
+                            <span className={`w-[2px] bg-current ${soundOn ? "h-1.5 bg-primary animate-bounce" : "h-[3px]"}`} />
+                            <span className={`w-[2px] bg-current ${soundOn ? "h-3 bg-primary animate-pulse" : "h-[3px]"}`} />
+                        </span>
+                        <span className="pointer-events-none absolute left-full ml-5 font-label text-[10px] font-black tracking-[0.2em] uppercase text-black bg-primary px-3 py-1.5 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200">
+                            {soundOn ? "SOUND: ON" : "SOUND: OFF"}
+                        </span>
+                    </button>
                     {[
                         { icon: GithubIcon, label: "GITHUB", href: "https://github.com/hehemohit" },
                         { icon: LinkedinIcon, label: "LINKEDIN", href: "https://www.linkedin.com/in/mohit-jangid-a54762346/" },
